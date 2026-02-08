@@ -18,7 +18,7 @@ module purge
 module load BLAST+/2.16.0-gompi-2024a   # Load BLAST+ software
 ```
 
-# Create BLAST database from zebrafish proteome
+#Create BLAST database from zebrafish proteome
 ```
 makeblastdb \
   -in zebrafish.1.protein.faa \
@@ -26,7 +26,7 @@ makeblastdb \
   -out zebrafish_blast_db
 ```
 
-# Run BLASTP
+#Run BLASTP
 
 ```
 blastp \
