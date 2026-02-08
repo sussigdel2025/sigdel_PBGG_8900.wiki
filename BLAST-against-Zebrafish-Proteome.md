@@ -32,9 +32,7 @@ makeblastdb \
 blastp \
   -query mgProteome.fasta \
   -db zebrafish_blast_db \
-  -evalue 1e-5 \
   -num_threads 4 \
-  -outfmt 6 \
   -out mgProteome_vs_zebrafish.blastp.tsv
 ```
 
