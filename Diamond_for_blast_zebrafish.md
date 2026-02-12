@@ -10,7 +10,7 @@
 #SBATCH --mail-user=ss70339@uga.edu
 #SBATCH --mail-type=ALL
 
-# Unload all other modules and load DIAMOND
+#Unload all other modules and load DIAMOND
 module purge
 module load DIAMOND/2.1.15-GCC-13.3.0   
 
