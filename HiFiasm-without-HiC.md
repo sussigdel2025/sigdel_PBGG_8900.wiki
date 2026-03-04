@@ -1,6 +1,6 @@
 1. Creating the soft link: Instead of copying large sequqncing file, a symbolic link is created to reference the original data location 
-```ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Pacbio_hifi_data/subset_SRR29286022.fastq .```
 
+```ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Pacbio_hifi_data/subset_SRR29286022.fastq .```
 here ```ln -s``` creates a symbolic link to a file ```/scratch......../..fastq``` path to the original sequencing data ```.``` the link is created in the current working directory. 
 
 2. Genome Assembly using Hifiasm without HiC 
