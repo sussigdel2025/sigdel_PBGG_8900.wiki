@@ -4,6 +4,7 @@
 here ```ln -s``` creates a symbolic link to a file ```/scratch......../..fastq``` path to the original sequencing data ```.``` the link is created in the current working directory. 
 
 2. Genome Assembly using Hifiasm without HiC 
+
 ```#!/bin/bash
 #SBATCH --partition=batch
 #SBATCH --job-name=hifiasm
@@ -24,6 +25,7 @@ here ```-o Hifiasm_output``` prefix for all output files
 ```subset_SRR29286022.fastq``` PacBio HiFi sequencing reads
 
 3. Converting GFA to FASTA 
+
 ```awk '/^S/{print ">"$2;print $3}' Hifiasm_output.bp.p_ctg.gfa > Hifiasm_output.bp.p_ctg.fasta```
 
 ```awk``` is a  text processing tool 
