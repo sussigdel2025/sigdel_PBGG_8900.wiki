@@ -1,10 +1,12 @@
 1.Linking HiC data
 
-```ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Hi_C_data/subset_SRR29288224_1.fastq .```
+```
 
-```ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Hi_C_data/subset_SRR29288224_2.fastq .```
+ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Hi_C_data/subset_SRR29288224_1.fastq .
+ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Hi_C_data/subset_SRR29288224_2.fastq .
+ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Pacbio_hifi_data/subset_SRR29286022.fastq .
 
-``` ln -s /scratch/ss70339/Rose_Genome_Assembly/Raw_data/Pacbio_hifi_data/subset_SRR29286022.fastq .```
+```
 
 
 2. Genome assembly using Hifiasm with HiC
@@ -31,13 +33,18 @@ hifiasm -o Hifiasm_output_Hi-C --hg-size 50m --h1 subset_SRR29288224_1.fastq --h
 
 3. Converting GFA to FASTA
 
+```
 
-```awk '/^S/{print ">"$2;print $3}' Hifiasm_output_Hi-C.hic.p_ctg.gfa > Hifiasm_output_Hi-C.hic.p_ctg.fasta```
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output_Hi-C.hic.p_ctg.gfa > Hifiasm_output_Hi-C.hic.p_ctg.fasta
+
+```
 
 
 4.Calculating Assembly Statistics 
 
-```#!/bin/bash
+```
+
+#!/bin/bash
 #SBATCH --partition=batch
 #SBATCH --job-name=hifiasmstat
 #SBATCH --ntasks=1
@@ -52,4 +59,6 @@ hifiasm -o Hifiasm_output_Hi-C --hg-size 50m --h1 subset_SRR29288224_1.fastq --h
 module load BBMap/39.19-GCC-13.3.0
 
 stats.sh in=Hifiasm_output_Hi-C.hic.p_ctg.fasta \
-         > Hifiasm_output_Hi-C.hic.p_ctg.stats.txt```
+         > Hifiasm_output_Hi-C.hic.p_ctg.stats.txt
+
+```
