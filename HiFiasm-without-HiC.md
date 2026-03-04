@@ -20,9 +20,9 @@ here ```ln -s``` creates a symbolic link to a file ```/scratch......../..fastq``
 ml hifiasm/0.25.0
 hifiasm -o Hifiasm_output --hg-size 50m -t 8 subset_SRR29286022.fastq```
 
-here ```-o Hifiasm_output``` prefix for all output files 
-```--hg-size 50m``` estimated genome size (50Mb)
-```subset_SRR29286022.fastq``` PacBio HiFi sequencing reads
+-o Hifiasm_output prefix for all output files 
+--hg-size 50m estimated genome size (50Mb)
+subset_SRR29286022.fastq PacBio HiFi sequencing reads
 
 3. Converting GFA to FASTA 
 
