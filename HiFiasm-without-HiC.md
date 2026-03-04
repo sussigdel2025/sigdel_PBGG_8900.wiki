@@ -8,7 +8,8 @@ here ```ln -s``` creates a symbolic link to a file ```/scratch......../..fastq``
 
 2. Genome Assembly using Hifiasm without HiC 
 
-```#!/bin/bash
+```
+#!/bin/bash
 #SBATCH --partition=batch
 #SBATCH --job-name=hifiasm
 #SBATCH --ntasks=1
@@ -21,7 +22,9 @@ here ```ln -s``` creates a symbolic link to a file ```/scratch......../..fastq``
 #SBATCH --mail-type=ALL
 
 ml hifiasm/0.25.0
-hifiasm -o Hifiasm_output --hg-size 50m -t 8 subset_SRR29286022.fastq```
+hifiasm -o Hifiasm_output --hg-size 50m -t 8 subset_SRR29286022.fastq
+
+```
 
 -o Hifiasm_output prefix for all output files 
 --hg-size 50m estimated genome size (50Mb)
@@ -29,7 +32,10 @@ subset_SRR29286022.fastq PacBio HiFi sequencing reads
 
 3. Converting GFA to FASTA 
 
-```awk '/^S/{print ">"$2;print $3}' Hifiasm_output.bp.p_ctg.gfa > Hifiasm_output.bp.p_ctg.fasta```
+```
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output.bp.p_ctg.gfa > Hifiasm_output.bp.p_ctg.fasta
+
+```
 
 ```awk``` is a  text processing tool 
 ```/^S/``` select lines  starting with S (sequence line in GFA)
@@ -40,7 +46,8 @@ subset_SRR29286022.fastq PacBio HiFi sequencing reads
 
 4. Calculating Assembly Statistics  
 
-```#!/bin/bash
+```
+#!/bin/bash
 #SBATCH --partition=batch
 #SBATCH --job-name=hifiasmstat
 #SBATCH --ntasks=1
@@ -53,7 +60,8 @@ subset_SRR29286022.fastq PacBio HiFi sequencing reads
 #SBATCH --mail-type=ALL
 
 ml BBMap/39.19-GCC-13.3.0
-stats.sh Hifiasm_output.bp.p_ctg.fasta > Hifiasm_output.bp.p_ctg.stats.txt```
+stats.sh Hifiasm_output.bp.p_ctg.fasta > Hifiasm_output.bp.p_ctg.stats.txt
+```
 
 ``stats.sh`` computes assembly statistics 
 ```Hifiasm_output.bp.p_ctg.fasta``` input assembly file 
