@@ -9,7 +9,8 @@
 
 2. Genome assembly using Hifiasm with HiC
 
-```#!/bin/bash
+```
+#!/bin/bash
 #SBATCH --partition=batch
 #SBATCH --job-name=HiC
 #SBATCH --ntasks=1
@@ -22,7 +23,8 @@
 #SBATCH --mail-type=ALL
 
 ml hifiasm/0.25.0
-hifiasm -o Hifiasm_output_Hi-C --hg-size 50m --h1 subset_SRR29288224_1.fastq --h2 subset_SRR29288224_2.fastq -t 8 subset_SRR29286022.fastq```
+hifiasm -o Hifiasm_output_Hi-C --hg-size 50m --h1 subset_SRR29288224_1.fastq --h2 subset_SRR29288224_2.fastq -t 8 subset_SRR29286022.fastq
+```
 
 
 3. Converting GFA to FASTA
