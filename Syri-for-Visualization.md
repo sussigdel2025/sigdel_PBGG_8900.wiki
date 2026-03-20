@@ -24,3 +24,6 @@ ml purge
 ml plotsr/1.1.0
 plotsr --sr syri.out --genomes genome.txt -o ChBrave_chr9-vs-K2_chr9.png -H 8 -W 10 -d 300
 ```
+# H is the height of the picture or plot 
+# W is the width and #d is the dpi for resolution
+#here the modules are unloaded simultaneously so that there will be no problem with loading the module 
