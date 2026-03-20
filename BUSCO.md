@@ -6,6 +6,7 @@ ln -s /scratch/ss70339/Rose_Genome_Assembly/Analysis/03_Juicer/Primary/aligned/m
 ```
 
 
+```
 #!/bin/bash
 #SBATCH --job-name=BUSCO
 #SBATCH --partition=batch
@@ -20,3 +21,4 @@ ln -s /scratch/ss70339/Rose_Genome_Assembly/Analysis/03_Juicer/Primary/aligned/m
 ml BUSCO/5.8.3-foss-2023a
 
 busco -i Hifiasm_output.bp.p_ctg.fasta -m genome -l embryophyta -c 5 -o busco_results
+```
