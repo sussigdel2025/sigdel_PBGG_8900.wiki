@@ -1,3 +1,4 @@
+```
 Final Exam 2026
 PBGG 8900: Emerging Topics
 Perform variant calling on the dataset and write a report about it.
@@ -14,3 +15,4 @@ Extra credit options:
  Perform any of the following on your variant data: Population structure
 or PCA or Phylogenetic tree.
  Complete the review of this class (PBGG8900
+```
