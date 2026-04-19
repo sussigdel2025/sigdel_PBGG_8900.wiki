@@ -16,3 +16,52 @@ Extra credit options:
 or PCA or Phylogenetic tree.
  Complete the review of this class (PBGG8900
 ```
+
+I first copied the file from 
+
+```
+cp -r /work/pbgg8900/instructor_Data/Final_Exam_Data_PBGG8900
+```
+
+Downloaded genome and annotation file from https://figshare.com/articles/dataset/Genome_assembly_and_annotation_of_the_American_sweetgum_Liquidambar_styraciflua_/26076514
+
+to my local computer and the I uploaded them to the cluster as curl and wget was not working 
+
+```
+scp ~/Desktop/Lst.genome.fasta ss70339@teach.gacrc.uga.edu:/scratch/ss70339/Final_Exam_Data_PBGG8900/Genome/
+scp ~/Desktop/Lst.gene.gff ss70339@teach.gacrc.uga.edu:/scratch/ss70339/Final_Exam_Data_PBGG8900/Genome/
+```
+
+I arranged raw data in Rawdata, separate folder for Analysis under which I am defining each step folder like 01_FastQC, 02_Trimming........ Following are the steps that I followed in sequence. 
+
+1. FastQC of trimmed data 
+Here I created a bash script where I created a loop so that same script runs in each sample. Here is the code,  
+
+```
+#!/bin/bash
+#SBATCH --job-name=fastqc
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=8G
+#SBATCH --time=01:00:00
+#SBATCH --output=fastqc.out
+#SBATCH --error=fastqc.err
+#SBATCH --mail-user=ss70339@uga.edu
+#SBATCH --mail-type=ALL
+
+# Load module
+module purge
+module load FastQC
+
+# Move to Analysis directory (optional safety)
+cd /scratch/ss70339/Final_Exam_Data_PBGG8900/Analysis
+
+# Create output directory
+mkdir -p results
+
+# Run FastQC on all raw data
+fastqc -t 6 -o results ../Rawdata/*.fq.gz
+```
+
+3. 
