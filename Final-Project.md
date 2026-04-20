@@ -171,3 +171,11 @@ do
 
 done
 ```
+
+after that I copied all the sorted.bam and sorted.bam.bai files to 06_GATK folder with the command
+
+```
+cp ../05_Alignment/bam/*_sorted.bam .
+cp ../05_Alignment/bam/*_sorted.bam.bai .
+```
+
