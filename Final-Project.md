@@ -179,3 +179,130 @@ cp ../05_Alignment/bam/*_sorted.bam .
 cp ../05_Alignment/bam/*_sorted.bam.bai .
 ```
 
+
+#Adding read groups 
+```
+#!/bin/bash
+#SBATCH --job-name=readgroups
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=08:00:00
+#SBATCH --output=readgroups.out
+#SBATCH --error=readgroups.err
+#SBATCH --mail-user=ss70339@uga.edu
+#SBATCH --mail-type=ALL
+
+module purge
+module load picard/3.3.0-Java-17
+module load SAMtools/1.18-GCC-12.3.0
+
+cd /scratch/ss70339/Final_Exam_Data_PBGG8900/Analysis/06_GATK
+
+for file in *_sorted.bam
+do
+    base=$(basename "$file" _sorted.bam)
+
+    java -jar $EBROOTPICARD/picard.jar AddOrReplaceReadGroups \
+        I=$file \
+        O=${base}_RG.bam \
+        RGSM=$base \
+        RGLB=$base \
+        RGPL=illumina \
+        RGPU=${base}.1
+
+    samtools index ${base}_RG.bam
+
+done
+
+```
+#to makr duplicates 
+```
+#!/bin/bash
+#SBATCH --job-name=markdup
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40G
+#SBATCH --time=12:00:00
+#SBATCH --output=markdup.out
+#SBATCH --error=markdup.err
+#SBATCH --mail-user=ss70339@uga.edu
+#SBATCH --mail-type=ALL
+
+module purge
+module load GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+module load SAMtools/1.18-GCC-12.3.0
+
+cd /scratch/ss70339/Final_Exam_Data_PBGG8900/Analysis/06_GATK
+
+for file in 01_RG/*_RG.bam
+do
+    base=$(basename "$file" _RG.bam)
+
+    gatk MarkDuplicatesSpark \
+        -I "$file" \
+        -M ${base}_metrics.txt \
+        -O 02_dedup/${base}_dedup.bam
+
+    samtools index 02_dedup/${base}_dedup.bam
+
+done
+```
+
+##7 ALIGNMENT METRICS
+```
+#!/bin/bash
+#SBATCH --job-name=metrics
+#SBATCH --partition=batch
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=20G
+#SBATCH --time=06:00:00
+#SBATCH --output=metrics.out
+#SBATCH --error=metrics.err
+#SBATCH --mail-user=ss70339@uga.edu
+#SBATCH --mail-type=ALL
+
+module purge
+module load picard/3.3.0-Java-17
+
+REF=/scratch/ss70339/Final_Exam_Data_PBGG8900/Genome/Lst.genome.fasta
+INPUT=/scratch/ss70339/Final_Exam_Data_PBGG8900/Analysis/06_GATK/02_dedup
+
+mkdir -p alignment_metrics
+
+for file in ${INPUT}/*_dedup.bam
+do
+    base=$(basename "$file" _dedup.bam)
+
+    java -jar $EBROOTPICARD/picard.jar CollectAlignmentSummaryMetrics \
+        R=$REF \
+        INPUT=$file \
+        OUTPUT=alignment_metrics/${base}_alignment_metrics.txt
+
+done
+```
+
+
+
+
+
+After doing the metric step 
+
+for preparing the reference for GATK as GATK needs sequence dictionary and fasta index to understand the chromosome structure and access the region efficiently. 
+```
+module load GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+gatk CreateSequenceDictionary \
+    -R Lst.genome.fasta
+```
+
+```
+module load SAMtools/1.18-GCC-12.3.0
+
+samtools faidx Lst.genome.fasta
+```
+
+
