@@ -1,3 +1,4 @@
+This workflow was performed a a part of variant calling analysis using Sweetgum GBS data. The goal is to process raw sequencing reads into high-confidence genetic variants. 
 ```
 Final Exam 2026
 PBGG 8900: Emerging Topics
@@ -17,11 +18,17 @@ or PCA or Phylogenetic tree.
  Complete the review of this class (PBGG8900
 ```
 
+
 I first copied the file from 
 
 ```
 cp -r /work/pbgg8900/instructor_Data/Final_Exam_Data_PBGG8900
 ```
+**Step 0: Organizing data **
+Before starting, the datasets and reference genome were organized into structured directories to ensure the reproducibility, easy debugging and clear workflow tracking.  
+Rawdata: contains raw sequencing reads
+Genome: contains all the files needed as reference, basically the Sweetgum genome.
+Analysis: contains all the downstream processing steps with subfolders like 01_FastQC, 02_Trimming, etc   
 
 Downloaded genome and annotation file from https://figshare.com/articles/dataset/Genome_assembly_and_annotation_of_the_American_sweetgum_Liquidambar_styraciflua_/26076514
 
@@ -34,7 +41,7 @@ scp ~/Desktop/Lst.gene.gff ss70339@teach.gacrc.uga.edu:/scratch/ss70339/Final_Ex
 
 I arranged raw data in Rawdata, separate folder for Analysis under which I am defining each step folder like 01_FastQC, 02_Trimming........ Following are the steps that I followed in sequence. 
 
-1. FastQC of trimmed data 
+**Step 1: Quality check (FastQC of raw data) **
 Here I created a bash script where I created a loop so that same script runs in each sample. Here is the code,  
 
 ```
