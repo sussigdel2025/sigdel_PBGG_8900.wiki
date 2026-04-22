@@ -42,7 +42,7 @@ scp ~/Desktop/Lst.gene.gff ss70339@teach.gacrc.uga.edu:/scratch/ss70339/Final_Ex
 I arranged raw data in Rawdata, separate folder for Analysis under which I am defining each step folder like 01_FastQC, 02_Trimming........ Following are the steps that I followed in sequence. 
 
 **Step 1: Quality check (FastQC of raw data) **
-Here I created a bash script where I created a loop so that same script runs in each sample. Here is the code,  
+Raw sequencing data may contain low-quality bases and adapter sequences, so to decide whether trimming is needed and ensure reliability of data before analysis. This step evaluates quality scores, and detects adapter contamination. Here I created a bash script where I created a loop so that same script runs in each sample. Here is the code,  
 
 ```
 #!/bin/bash
@@ -71,7 +71,8 @@ mkdir -p results
 fastqc -t 6 -o results ../Rawdata/*.fq.gz
 ```
 
-2. For trimming the data is single paired so cu
+****Step 2: Read Trimming (Cutadapt)****
+Here we used cutadapt to remove the unwanted sequences and low-quality bases. It removes adapter sequences, filters the low-quality bases -q and removes very short reads -m. If not trimmed then reads may align incorrectly, false variants may be detected and downstream accuracy may decrease. 
 
 ```
 #!/bin/bash
@@ -102,14 +103,15 @@ do
 
     cutadapt \
     -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
-    -q 20 \
-    -m 30 \
+    -q 20 \ #here it filters the low-quality bases
+    -m 30 \ #removes very short reads 
     -o trimmed_reads/${base}_trimmed.fq.gz \
     $file
 done
 ```
 
-3. FastQC in the trimmed data 
+****3. FastQC in the trimmed data****
+This step is necessary to confirm the removal of adapter and verify the improvement in read quality. 
 ```
 #!/bin/bash
 #SBATCH --job-name=fastqc_trim
@@ -141,8 +143,9 @@ fastqc -t 6 \
 /scratch/ss70339/Final_Exam_Data_PBGG8900/Analysis/02_Trimming/trimmed_reads/*.fq.gz
 ```
 
-4. Alignment/Mapping
-
+4. Alignment to the reference genome (BWA)
+Here reads are mapped to the reference genome, so as to align each reads to its genomic location and covert reads into genomic coordinates. 
+Since variant calling requires knowing where each read comes from and without alignment you cannot detect mutations. 
 ```
 #!/bin/bash
 #SBATCH --job-name=align
@@ -179,12 +182,14 @@ do
 done
 ```
 
+Step 
 after that I copied all the sorted.bam and sorted.bam.bai files to 06_GATK folder with the command
 
 ```
 cp ../05_Alignment/bam/*_sorted.bam .
 cp ../05_Alignment/bam/*_sorted.bam.bai .
 ```
+
 
 
 #Adding read groups 
